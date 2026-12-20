@@ -55,6 +55,19 @@
 # ================================
 # The controlling script for this package is  `EpidemicsUtilities.jl`.
 module EpidemicsUtilities
+using DocStringExtensions
+@template DEFAULT =
+    """
+    $(SIGNATURES)
+    $(DOCSTRING)
+    """
+@template (FUNCTIONS, METHODS, MACROS) =
+    """
+    $(SIGNATURES)
+    $(DOCSTRING)
+    $(METHODLIST)
+    """
+
 loc = dirname(dirname(pathof(EpidemicsUtilities)))
 version = "$(read(Cmd(`git describe --tags`, dir=loc), String)[1:end-1])"
 branch  = "$(read(Cmd(`git branch --show-current`, dir=loc), String)[1:end-1])"
