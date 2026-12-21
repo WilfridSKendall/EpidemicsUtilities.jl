@@ -336,6 +336,9 @@ function draw_evolution!(template::Plot, ev::AbstractEvolution,
 
     if ((select & NFZ) > 0) && (! isempty(ev.NFZ))                      # <2>
       nfz_df = table_trajectories3(ev)
+      ### Now replace all `-Inf` entries in NFZ column by `ev.initial.t`
+      replace!(nfz_df.NFZ, (-Inf) => (ev.initial.t))
+      ### Check to see if correct outcome!
       if ((select & REGIONS) > 0)
         push!(template,
           layer(nfz_df, x=:start, y=:time_line, xend=:NFZ1, yend=:time_line, Geom.segment,
