@@ -61,7 +61,10 @@ default_theme = (
 # Loading a theme
 # ---------------
 # Here is a useful function for returning all concrete subtypes.
-function allconcretesubtypes(T)
+"""
+Returns all concrete sub-types of its argument.
+"""
+function allconcretesubtypes(T::Type)
     Tl = subtypes(T)
     if isempty(Tl)
         return [T]

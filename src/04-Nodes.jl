@@ -9,10 +9,15 @@
 # The function `inscription`^[The function `inscription` is not exported.]
 # produces a list of strings which are inscriptions for a list of incidents.
 # This is a convenience function!
+"""
+Produces a list of strings which are inscriptions for a list of incidents.
+
+This is a convenience function! [Not exported.]
+"""
 function inscriptions(xl::Vector{T}; terse=true) where {T<:AbstractIncident}
-  if terse
+  if terse # Just record character indicating type of incident
     map(x -> string(sprint(show, MIME("text/plain"), x)[1]), xl)
-  else
+  else # Record a fuller description
     map(x -> sprint(show, MIME("text/plain"), x), xl)
   end
 end
@@ -25,8 +30,12 @@ end
 # Seek better code!
 # :::
 #
+"""
+Draws vector of incidents.
+"""
 function draw_incident(xl::Vector{T}; 
-                       inscribe=true, activated=false, theme=default_theme) where {T<:AbstractIncident}
+                       inscribe=true, terse=true, activated=false, 
+                       theme=default_theme) where {T<:AbstractIncident}
   if ! isempty(xl)
     if activated
       xli = [x for x ∈ xl if typeof(x) <: AbstractInfection]
@@ -43,7 +52,7 @@ function draw_incident(xl::Vector{T};
         if inscribe
         (context(),
           text(map(x -> (x.t)cx, xl), map(x -> (x.target)cy, xl),
-            inscriptions(xl), [hcenter], [vcenter]),
+            inscriptions(xl; terse=terse), [hcenter], [vcenter]),
           fontsize(5pt), font("Helvetica"))        end,
         (context(),
           circle(map(x -> (x.t)cx, xl), map(x -> (x.target)cy, xl), [theme.radius]),
@@ -56,6 +65,9 @@ end
 # Incidents decorated with connections are drawn using
 # `draw_connect`.^[The function `draw_connect` is **exported** and is used 
 # in the exported function `draw_elements` defined in this section.]
+"""
+Draws connections for incidents.
+"""
 function draw_connect(xl::Vector{T}; 
                       activated=false, theme=default_theme) where {T<:AbstractIncident}
   xli = [x for x ∈ xl if typeof(x) <: AbstractInfection]
@@ -75,16 +87,26 @@ end
 # draws the various incidents.^[Replacing the `draw_incident` lines by a single 
 # `draw_incident(innov.chronology, theme=theme)`
 # works, but there is an issue with order of over-writing.]
+"""
+Draws a list of incidents. 
+
+[Replaces multiple `draw_incident` lines 
+by a single `draw_element(innov.chronology, theme=theme)`.]
+"""
 function draw_elements(inclist::Vector{T}; 
-                       activated=false, inscribe=true, theme=default_theme) where {T<:AbstractIncident}
+                       activated=false, inscribe=true, terse=true,
+                       theme=default_theme) where {T<:AbstractIncident}
   (context(),
-    draw_incident(inclist, activated=activated, inscribe=inscribe, theme=theme),
+    draw_incident(inclist, activated=activated, 
+                  inscribe=inscribe, terse=terse, theme=theme),
     draw_connect(inclist, activated=activated, theme=theme),
   )
 end
 
-function draw_elements(innov::Innovation; inscribe=true, theme=default_theme)
-  draw_elements(innov.chronology, inscribe=inscribe, theme=theme)
+function draw_elements(innov::Innovation; 
+                       inscribe=true, terse=true, theme=default_theme)
+  draw_elements(innov.chronology, 
+                inscribe=inscribe, terse=terse, theme=theme)
 end
 
 # ### `draw_activated_elements` {.unnumbered}
@@ -92,7 +114,14 @@ end
 # draws the activated elements together with connectors.
 # Note that the first argument `initial` is required in order to access the initial
 # number `initial.r` of removals.
-function draw_activated_elements(initial, activated; theme=default_theme)
+"""
+Draws the activated elements together with connectors.
+
+Note that the first argument `initial` is required in order to access the initial
+number `initial.r` of removals.
+"""
+function draw_activated_elements(initial, activated; 
+                                 terse=true, theme=default_theme)
   removals = [inc for inc ∈ activated if inc isa AbstractRemoval]
   enumerated_removals = collect(enumerate(removals))
   return (context(),
@@ -110,7 +139,8 @@ function draw_activated_elements(initial, activated; theme=default_theme)
               for (k, inc) ∈ enumerated_removals if inc.target > k + initial.r]),
         stroke(theme.colour(Removal)), linewidth(theme.trail), strokedash([1mm, 1mm])
       ),
-      draw_incident(activated, activated=true, theme=theme), # Moved to end so background appears
+      draw_incident(activated, activated=true, terse=terse, 
+                    theme=theme), # Moved to end so background appears
       draw_connect(activated, activated=true, theme=theme),
     ),
   )
@@ -122,8 +152,15 @@ end
 # at a specified level of feasibility (`1`, `2`, or `3`).
 # A **temporary** variant of this works with `feasible` being a general argument
 # (treated as a list of `Compose` directives, typically specifying `stroke` colour and `linewidth`.
+"""
+Draws feasible incidents with connectors (which must be of type `Infection`) 
+at a specified level of feasibility (`1`, `2`, or `3`).
+
+A **temporary** variant of this works with `feasible` being a general argument
+(treated as a list of `Compose` directives, typically specifying `stroke` colour and `linewidth`.
+"""
 function draw_feasible_incident(xl::Vector{T}, feasible::Integer; 
-                                inscribe=true, 
+                                inscribe=true, terse=true,
                                 theme=default_theme) where T<:AbstractInfection
   lw = [theme.dormant, theme.activated, theme.boundary][feasible]
   col = [theme.laziestfeasible1, theme.laziestfeasible2, theme.laziestfeasible3][feasible]
@@ -131,7 +168,7 @@ function draw_feasible_incident(xl::Vector{T}, feasible::Integer;
     if inscribe
       (context(),
         text(map(x -> (x.t)cx, xl), map(x -> (x.target)cy, xl),
-          inscriptions(xl), [hcenter], [vcenter]),
+          inscriptions(xl, terse=terse), [hcenter], [vcenter]),
         fontsize(5pt), font("Helvetica"))
     end,
     (context(),
@@ -149,13 +186,13 @@ end
 # `(stroke(col), linewidth(lw))`).
 # This is fragile and should eventually be replaced by use of `theme`.
 function draw_feasible_incident(xl::Vector{T}, feasible; 
-                                inscribe=true, 
+                                inscribe=true, terse=true,
                                 theme=default_theme) where T<:AbstractInfection
   return (context(),
     if inscribe
       (context(),
         text(map(x -> (x.t)cx, xl), map(x -> (x.target)cy, xl),
-          inscriptions(xl), [hcenter], [vcenter]),
+          inscriptions(xl, terse=terse), [hcenter], [vcenter]),
         fontsize(5pt), font("Helvetica"))
     end,
     (context(),
@@ -194,6 +231,12 @@ const LFE        = LFET | LFER | LFEN ;
 # draws regions relating to a given `AbstractEvolution`.
 # Note the keyword option `specified` allows us to specify a colour for the infection
 # trajectory, if `BOUNDARIES` is specified.
+"""
+Draws regions relating to a given `AbstractEvolution`.
+
+Note the keyword option `specified` allows us to specify a colour for the infection
+trajectory, if `BOUNDARIES` is specified.
+"""
 function draw_regions!(template::Plot, duration::Real, ev::AbstractEvolution;
                 theme::NamedTuple=theme, select=BOUNDARIES | REGIONS | TOP, 
                 specified_color=nothing, specified_opacity=theme.opacity, order=0)
@@ -242,25 +285,28 @@ end ;
 # ### `AbstractEnvironment` aspects {.unnumbered}
 # The function `draw_innovation!` ^[The function `draw_innovation!` is **exported**.]
 # draws aspects of a given `Innovation` or other `AbstractEnvironment`.
+"""
+Draws aspects of a given `Innovation` or other `AbstractEnvironment`.
+"""
 function draw_innovation!(template::Plot, iv::AbstractEnvironment;
-                theme::NamedTuple=theme, select=ELEMENTS)
+                terse=true, theme::NamedTuple=theme, select=ELEMENTS)
     if (select & ELEMENTS == ELEMENTS)
         push!(template, Guide.annotation(compose(context(), 
-            draw_elements(iv.chronology, theme=theme))))          # <1>
+            draw_elements(iv.chronology, terse=terse, theme=theme))))          # <1>
     else
         if (select & INFECTIONS) > 0                              # <2>        
             push!(template, Guide.annotation(compose(context(), 
-                draw_elements(iv.infections, theme=theme))))
+                draw_elements(iv.infections, terse=terse, theme=theme))))
         end
         
         if (select & REMOVALS) > 0                                # <3>         
             push!(template, Guide.annotation(compose(context(), 
-                draw_elements(iv.removals, theme=theme))))
+                draw_elements(iv.removals, terse=terse, theme=theme))))
         end
         
         if (select & CREMOVALS) > 0                               # <4>         
             push!(template, Guide.annotation(compose(context(), 
-                draw_elements(iv.cremovals, theme=theme))))
+                draw_elements(iv.cremovals, terse=terse, theme=theme))))
         end
     end
     return template
@@ -275,8 +321,12 @@ end ;
 # ### `AbstractEvolution` aspects {.unnumbered}
 # The function `draw_evolution!`^[The function `draw_evolution!` is **exported**.]
 # draws `select`ed aspects of a given `AbstractEvolution`.
-function draw_evolution!(template::Plot, ev::AbstractEvolution, duration::Real;
-                theme::NamedTuple=theme, select=ELEMENTS | ACTIVATED, 
+"""
+Draws `select`ed aspects of a given `AbstractEvolution`.
+"""
+function draw_evolution!(template::Plot, ev::AbstractEvolution,
+                         duration::Real;
+                terse=true, theme::NamedTuple=theme, select=ELEMENTS | ACTIVATED, 
                 specified_color=nothing, specified_opacity=theme.opacity, order=0)
     draw_regions!(template, duration, ev, theme=theme, 
                   select=select, specified_color=specified_color,
@@ -336,7 +386,8 @@ function draw_evolution!(template::Plot, ev::AbstractEvolution, duration::Real;
     
     if (select & ACTIVATED) > 0                                         # <4>         
         push!(template, Guide.annotation(compose(context(), 
-            draw_activated_elements(ev.initial, ev.history, theme=theme))))
+            draw_activated_elements(ev.initial, ev.history, 
+                                    terse=terse, theme=theme))))
     end
 
     if (select & ELEMENTS) > 0                                          # <5>   
@@ -349,7 +400,7 @@ function draw_evolution!(template::Plot, ev::AbstractEvolution, duration::Real;
           # Do nothing if `infection_list` is empty,
           # otherwise draw nodes in `infection_list`.
           push!(template, Guide.annotation(compose(context(), 
-            draw_feasible_incident(infection_list, 2, theme=theme))))
+            draw_feasible_incident(infection_list, 2, theme=theme, terse=terse))))
         end
     end
 
