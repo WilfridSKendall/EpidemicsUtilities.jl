@@ -12,7 +12,7 @@
 """
 Produces a list of strings which are inscriptions for a list of incidents.
 
-This is a convenience function! [Not exported.]
+Note: This is a convenience function! [Not exported.]
 """
 function inscriptions(xl::Vector{T}; terse=true) where {T<:AbstractIncident}
   if terse # Just record character indicating type of incident
@@ -90,8 +90,7 @@ end
 """
 Draws a list of incidents. 
 
-[Replaces multiple `draw_incident` lines 
-by a single `draw_element(innov.chronology, theme=theme)`.]
+Note: Replaces multiple `draw_incident` lines by a single `draw_element(innov.chronology, theme=theme)`.
 """
 function draw_elements(inclist::Vector{T}; 
                        activated=false, inscribe=true, terse=true,
@@ -103,6 +102,9 @@ function draw_elements(inclist::Vector{T};
   )
 end
 
+"""
+Draws a list of incidents derived from an `Innovation`. 
+"""
 function draw_elements(innov::Innovation; 
                        inscribe=true, terse=true, theme=default_theme)
   draw_elements(innov.chronology, 
@@ -115,7 +117,7 @@ end
 # Note that the first argument `initial` is required in order to access the initial
 # number `initial.r` of removals.
 """
-Draws the activated elements together with connectors.
+Draws a list of activated elements together with connectors.
 
 Note that the first argument `initial` is required in order to access the initial
 number `initial.r` of removals.
@@ -153,10 +155,10 @@ end
 # A **temporary** variant of this works with `feasible` being a general argument
 # (treated as a list of `Compose` directives, typically specifying `stroke` colour and `linewidth`.
 """
-Draws feasible incidents with connectors (which must be of type `Infection`) 
+Draws a list of feasible incidents with connectors (which must be of type `Infection`) 
 at a specified level of feasibility (`1`, `2`, or `3`).
 
-A **temporary** variant of this works with `feasible` being a general argument
+Note: A **temporary** variant of this works with `feasible` being a general argument
 (treated as a list of `Compose` directives, typically specifying `stroke` colour and `linewidth`.
 """
 function draw_feasible_incident(xl::Vector{T}, feasible::Integer; 
@@ -234,7 +236,7 @@ const LFE        = LFET | LFER | LFEN ;
 """
 Draws regions relating to a given `AbstractEvolution`.
 
-Note the keyword option `specified` allows us to specify a colour for the infection
+Note: the keyword option `specified` allows us to specify a colour for the infection
 trajectory, if `BOUNDARIES` is specified.
 """
 function draw_regions!(template::Plot, duration::Real, ev::AbstractEvolution;

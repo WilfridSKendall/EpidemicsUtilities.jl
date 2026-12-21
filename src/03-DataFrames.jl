@@ -3,6 +3,10 @@
 # The function `table_trajectories1`^[The function `table_trajectories1` is **exported**.]
 # derives and returns a DataFrame (columns time `t`, `susceptibles`, `infectives`,
 # `removals`, and `empty` and `population`, given $\SIR$ epidemic duration and trajectory.
+"""
+Derives and returns a `DataFrame` (columns time `t`, `susceptibles`, `infectives`,
+`removals`, and `empty` and `population`, given an `S-I-R` epidemic duration and trajectory.
+"""
 function table_trajectories1(duration, trajectory)
     t = [state.t for state ∈ trajectory]
     s = [state.s for state ∈ trajectory]
@@ -30,6 +34,14 @@ end
 # `infectives`, `removals`, and `empty` and `population`), given a `DataFrame` produced 
 # by `table_trajectories1`. The augmented `DataFrame` allows us to compute and plot the 
 # regions determined by the epidemic trajectory using `Gadfly` `ribbon` plotting.
+"""
+Derives and returns a lag-augmented `DataFrame` (column headings time `t`, `susceptibles`, 
+`infectives`, `removals`, and `empty` and `population`), given a `DataFrame` produced 
+by `table_trajectories1`. 
+
+Note: The augmented `DataFrame` allows us to compute and plot the 
+regions determined by the epidemic trajectory using `Gadfly` `ribbon` plotting.
+"""
 function table_trajectories2(df; theme=default_theme, forward=true)
     df1, df2 = deepcopy(df), deepcopy(df)
     if forward
@@ -48,6 +60,10 @@ end ;
 # `NFZ2`, `NFZ`, and `high_line` and `low_NFZ`), 
 # This allows us to compute and plot the regions
 # determined by the computed attributes `NFZ1`,`NFZ2`, `NFZ`.
+"""
+Derives and returns a `DataFrame` (column headings time `time_line`, `NFZ1`, 
+# `NFZ2`, `NFZ`, and `high_line` and `low_NFZ`).
+"""
 function table_trajectories3(cev::CEvolution)
     beginning = 0.0
     population = cev.initial.n
@@ -67,6 +83,10 @@ end
 
 # The function `prepare_screen` constructs a basic figure with labelled axes.
 # guidelines, and basic trajectory of removals, using `ev` as a template.
+"""
+Constructs a basic figure with labelled axes.
+guidelines, and basic trajectory of removals, using `ev` as a template.
+"""
 function prepare_screen(initial, ev;
                         y_tic=-Inf,
                         major_label_font="CMU Serif", minor_label_font="CMU Serif", # <1>
@@ -98,8 +118,8 @@ function prepare_screen(initial, ev;
 
     lines_plot = new_figure(axes_plot,
         Scale.y_continuous(labels=(initial.n ≤ MAXPOP ?
-            i -> timelinelabels_circled(i; n=initial.n) :
-            i -> timelinelabels_bracketed(i; n=initial.n))),
+            i -> timelinelabel_circled(i; n=initial.n) :
+            i -> timelinelabel_bracketed(i; n=initial.n))),
         Guide.ylabel("Time lines")) ;
 
     return lines_plot
@@ -215,6 +235,11 @@ end
 #    4 │     5      3      5      4
 #    5 │     6      4      6      5
 # ```
+"""
+Computes and returns a `Dataframe` of the collection of jumps.
+
+Note: See [Github documentation of `Impute.jl`](https://invenia.github.io/Impute.jl/latest/api/imputation/#Impute.locf)
+"""
 function table_trajectories4(evmin, evmax, duration)
 # Dataframe holding `evmin` infection points (not including start) as (roughly) `(:t, :xmin == i+r)`
     start_min  = evmin.initial.i + evmin.initial.r

@@ -76,6 +76,9 @@ const types_portmanteau = Union{allconcretesubtypes(AbstractIncident)...}
 
 # The function `create_theme`^[The function `create_theme` is **exported**.]
 # generates a plotting theme using the chosen `theme` information.
+"""
+Generates a plotting theme using the information in the dictionary `data`.
+"""
 function create_theme(data)
   d_cy = Dict((a[1] => a[2]cy)   for a ∈ pairs(data["length_cy"]))                # <1>
   d_h  = Dict((a[1] => a[2]h)    for a ∈ pairs(data["length_h"]))
@@ -142,15 +145,29 @@ end
 # Defining axis labels
 # --------------------
 # There are three variants.
-# Note `circlabels2` runs out of characters if population size exceeds `MAXPOP`!
 
 MAXPOP = 20
 
-function timelinelabels_circled(i; n=MAXPOP)          # <1>
+"""
+Returns timeline label as circled integer (need `n<=50`).
+
+NOTE: Returns empty character if argument is non-positive or greater than `n`.
+"""
+function timelinelabels_circled(i::Int; n=MAXPOP)::String     # <1>
   (round(i) > 0 && i ≤ n) ? string(Char(codepoint('①') + round(Int, i) - 1)) : "" end 
-function timelinelabels_bracketed(i; n=MAXPOP)        # <2>
+"""
+Returns timeline label as s bracketed integer.
+
+NOTE: Returns empty character if argument is non-positive or greater than `n`.
+"""
+function timelinelabels_bracketed(i::Int; n=MAXPOP)::String   # <2>
   (round(i) > 0 && i ≤ n) ? "[$(round(Int, i))]" : "" end 
-function timelinelabel_raw(i; n=MAXPOP)               # <3>
+"""
+Returns timeline label as ordinary integer.
+
+NOTE: Returns empty character if argument is non-positive or greater than `n`.
+"""
+function timelinelabel_raw(i::Int; n=MAXPOP)::String          # <3>
   (0 < i ≤ n) ? string(trunc(Int, i)) : "" end
 # 1. Label is positive integer within circle:
 # 2. Label is positive integer within square brackets:

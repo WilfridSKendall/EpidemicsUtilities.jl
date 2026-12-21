@@ -93,7 +93,7 @@ summary = "EpidemicsUtilities version $version checked in on $date"
 # and the function `create_theme`, using these data to create (and return) a `theme`.
 export load_theme, create_theme
 # Also exporting some functions for use in axis labelling.
-export timelinelabels_circled, timelinelabels_bracketed, timelinelabel_raw
+export timelinelabel_circled, timelinelabel_bracketed, timelinelabel_raw
 #
 # ### `DataFrames` Functions
 # Sub-script `03-DataFrames.jl` defines functions producing data frames to be used in `Gadfly` plot package.

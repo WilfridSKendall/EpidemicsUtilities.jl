@@ -25,11 +25,7 @@ of `figdir`.
 * `strict`: `Boolean` to indicate no duplication of output as `pdf`
 """
 function depict(title::String, image::Any; 
-                animation::Bool=false,
-                animdir="animation", 
-                figdir="image", 
-                imagetype="png", 
-                strict::Bool=false)
+                animation::Bool=false, animdir="animation", figdir="image", imagetype="png", strict::Bool=false)
       
   if isempty(title)
     return image
