@@ -238,7 +238,8 @@ end
 """
 Computes and returns a `Dataframe` of the collection of jumps.
 
-Note: See [Github documentation of `Impute.jl`](https://invenia.github.io/Impute.jl/latest/api/imputation/#Impute.locf)
+Note: 
+[Documentation of `Impute.jl`](https://invenia.github.io/Impute.jl/latest/api/imputation/#Impute.locf)
 """
 function table_trajectories4(evmin, evmax, duration)
 # Dataframe holding `evmin` infection points (not including start) as (roughly) `(:t, :xmin == i+r)`

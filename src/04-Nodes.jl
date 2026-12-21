@@ -12,7 +12,8 @@
 """
 Produces a list of strings which are inscriptions for a list of incidents.
 
-Note: This is a convenience function! [Not exported.]
+### Note
+This is a convenience function! [Not exported.]
 """
 function inscriptions(xl::Vector{T}; terse=true) where {T<:AbstractIncident}
   if terse # Just record character indicating type of incident
@@ -42,10 +43,12 @@ function draw_incident(xl::Vector{T};
       return (context(),
         (context(),
           circle(map(x -> (x.t)cx, xl), map(x -> (x.target)cy, xl), [theme.radius]),
-          linewidth(theme.activated), fill(theme.colour(xl)), fillopacity(0.0), stroke(theme.colour(xl))),
+          linewidth(theme.activated), 
+          fill(theme.colour(xl)), fillopacity(0.0), stroke(theme.colour(xl))),
         (context(),
           circle(map(x -> (x.t)cx, xli), map(x -> x.infectee, xli), [theme.smradius]),
-          linewidth(theme.activated), fill(theme.colour(xli)), fillopacity(0.0), stroke(theme.colour(xli))),
+          linewidth(theme.activated), 
+          fill(theme.colour(xli)), fillopacity(0.0), stroke(theme.colour(xli))),
       )
     else
       return (context(),
@@ -90,7 +93,8 @@ end
 """
 Draws a list of incidents. 
 
-Note: Replaces multiple `draw_incident` lines by a single `draw_element(innov.chronology, theme=theme)`.
+### Note
+Replace multiple `draw_incident` lines by single `draw_element(innov.chronology, theme=theme)`.
 """
 function draw_elements(inclist::Vector{T}; 
                        activated=false, inscribe=true, terse=true,
@@ -119,7 +123,8 @@ end
 """
 Draws a list of activated elements together with connectors.
 
-Note that the first argument `initial` is required in order to access the initial
+### Note
+the first argument `initial` is required in order to access the initial
 number `initial.r` of removals.
 """
 function draw_activated_elements(initial, activated; 
@@ -158,7 +163,8 @@ end
 Draws a list of feasible incidents with connectors (which must be of type `Infection`) 
 at a specified level of feasibility (`1`, `2`, or `3`).
 
-Note: A **temporary** variant of this works with `feasible` being a general argument
+### Note
+A **temporary** variant of this works with `feasible` being a general argument
 (treated as a list of `Compose` directives, typically specifying `stroke` colour and `linewidth`.
 """
 function draw_feasible_incident(xl::Vector{T}, feasible::Integer; 
@@ -236,7 +242,8 @@ const LFE        = LFET | LFER | LFEN ;
 """
 Draws regions relating to a given `AbstractEvolution`.
 
-Note: the keyword option `specified` allows us to specify a colour for the infection
+### Note
+The keyword option `specified` allows us to specify a colour for the infection
 trajectory, if `BOUNDARIES` is specified.
 """
 function draw_regions!(template::Plot, duration::Real, ev::AbstractEvolution;

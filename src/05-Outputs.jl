@@ -13,11 +13,11 @@ so long as the first argument is not empty (NB the empty string _is_ empty!).
 The Boolean `animation` keyword, if set, produces content in `animation` instead
 of `figdir`.
 
-# Actions:
+### Actions:
 * Animations are placed in the subdirectory with name `animdir` (defaulting to `animation`);
 * Figures are placed in the subdirectory with name `figdir` (defaulting to `image`).
 
-# Keyword arguments:  
+### Keyword arguments:  
 * `animation`: `Boolean` to indicate outputs will go to `animdir`;
 * `animdir`: Name of destination directory for animation output;
 * `figdir`: Name of destination directory for figure output;
@@ -25,7 +25,8 @@ of `figdir`.
 * `strict`: `Boolean` to indicate no duplication of output as `pdf`
 """
 function depict(title::String, image::Any; 
-                animation::Bool=false, animdir="animation", figdir="image", imagetype="png", strict::Bool=false)
+                animation::Bool=false, animdir="animation", figdir="image", 
+                imagetype="png", strict::Bool=false)
       
   if isempty(title)
     return image
