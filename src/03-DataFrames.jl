@@ -62,7 +62,7 @@ end ;
 # determined by the computed attributes `NFZ1`,`NFZ2`, `NFZ`.
 """
 Derives and returns a `DataFrame` (column headings time `time_line`, `NFZ1`, 
-# `NFZ2`, `NFZ`, and `high_line` and `low_NFZ`).
+`NFZ2`, `NFZ`, and `high_line` and `low_NFZ`).
 """
 function table_trajectories3(cev::CEvolution)
     beginning = 0.0
