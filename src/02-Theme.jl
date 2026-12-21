@@ -153,21 +153,21 @@ Returns timeline label as circled integer (need `n<=50`).
 
 NOTE: Returns empty character if argument is non-positive or greater than `n`.
 """
-function timelinelabels_circled(i::Int; n=MAXPOP)::String     # <1>
+function timelinelabel_circled(i; n=MAXPOP)::String     # <1>
   (round(i) > 0 && i ≤ n) ? string(Char(codepoint('①') + round(Int, i) - 1)) : "" end 
 """
-Returns timeline label as s bracketed integer.
+Returns timeline label as bracketed integer.
 
 NOTE: Returns empty character if argument is non-positive or greater than `n`.
 """
-function timelinelabels_bracketed(i::Int; n=MAXPOP)::String   # <2>
+function timelinelabel_bracketed(i; n=MAXPOP)::String   # <2>
   (round(i) > 0 && i ≤ n) ? "[$(round(Int, i))]" : "" end 
 """
 Returns timeline label as ordinary integer.
 
 NOTE: Returns empty character if argument is non-positive or greater than `n`.
 """
-function timelinelabel_raw(i::Int; n=MAXPOP)::String          # <3>
+function timelinelabel_raw(i; n=MAXPOP)::String          # <3>
   (0 < i ≤ n) ? string(trunc(Int, i)) : "" end
 # 1. Label is positive integer within circle:
 # 2. Label is positive integer within square brackets:
