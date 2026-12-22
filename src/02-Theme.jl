@@ -29,6 +29,9 @@ load_theme(fpath) = YAML.load_file(fpath)
 # fname(..., theme=default_theme)
 # ```
 # Here is a realization of the `default_theme` together with a default colour definition.
+"""
+Return the correct colour for the type of the incident which is the argument.
+"""
 function default_colour(x::Removal)            colorant"tan"         end 
 function default_colour(x::CRemoval)           colorant"purple"      end 
 function default_colour(x::Infection)          colorant"orange"      end 
